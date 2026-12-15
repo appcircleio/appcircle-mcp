@@ -1,5 +1,11 @@
 # Appcircle MCP Server
 
+> [!WARNING]
+> The recommended way to use the Appcircle MCP Server is now the hosted endpoint at **https://mcp.appcircle.io**.
+> It requires no local installation, always runs the latest version, and is where all new tools, improvements, and fixes will be delivered.
+>
+> This repository remains public and the local server continues to work as documented. You can keep running it in stdio, streamable-http, or Docker mode. However, it is no longer actively maintained, so it won't receive new features or updates going forward. For new setups, and for teams that want the latest capabilities, we recommend switching to the hosted server. See the [installation guides](https://docs.appcircle.io/appcircle-ai/ai-features-on-appcircle/appcircle-mcp/installation-guides) for client-specific configuration.
+
 MCP server for [Appcircle](https://appcircle.io): exposes Build, Signing Identities, Testing Distribution, Enterprise App Store, Publish to Stores, and Reporting tools to any MCP-capable client (Claude Desktop, Cursor, VS Code, etc.). The Appcircle MCP Server acts as the bridge between AI tools and Appcircle; thus, AI agents, assistants and chatbots to safely access and interact with Appcircle resources through structured, governed, and task-level tools.
 
 ## Use Cases
@@ -15,7 +21,7 @@ You can use the MCP server in four ways:
 
 | Mode | Summary |
 |------|--------|
-| **1. Remote host** | Connect to **https://mcp.appcircle.io**. No local install; your client sends your Appcircle token (e.g. `Authorization: Bearer <token>`) on each request. |
+| **1. Remote host (recommended)** | Connect to **https://mcp.appcircle.io**. No local install; your client sends your Appcircle token (e.g. `Authorization: Bearer <token>`) on each request. |
 | **2. Local (stdio)** | Run the server from source: clone the repo, optionally use a venv, then run `appcircle-mcp` (default transport is stdio). Requires Python and pip. Set `APPCIRCLE_ACCESS_TOKEN` in the environment. Your MCP client runs the server as a subprocess. |
 | **3. Local (streamable-http)** | Run the server locally over HTTP: use `--transport streamable-http` and optionally `--host` / `--port` (e.g. `appcircle-mcp --transport streamable-http --host 127.0.0.1 --port 8000`). Clients connect to that URL and send their token in the request. |
 | **4. Local (Docker)** | Run the official Docker image on your machine. Requires Docker. Use the image’s default port or override with `--port`; see the image documentation for exact usage. |
